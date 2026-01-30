@@ -18,11 +18,12 @@ from src.land_rag.base import AbstractBaseModule
 logger = logging.getLogger(__name__)
 
 class RetrievalModule(AbstractBaseModule):
-    def __init__(self, config: RAGConfig, db_client: Any):
+    def __init__(self, config: RAGConfig, db_client: Any, collection_name: str = "land_rag_collection"):
         super().__init__(config)
         self.db_client = db_client
+        self.collection_name = collection_name
         if chromadb:
-            self.collection = self.db_client.get_or_create_collection("land_rag_collection")
+            self.collection = self.db_client.get_or_create_collection(self.collection_name)
         else:
             self.collection = None
         

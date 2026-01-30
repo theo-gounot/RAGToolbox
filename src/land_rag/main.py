@@ -23,15 +23,16 @@ class RAGPipeline:
     Orchestrates OCR, Indexing, Retrieval, and Generation.
     """
     
-    def __init__(self, config: RAGConfig):
+    def __init__(self, config: RAGConfig, collection_name: str = "land_rag_collection"):
         self.config = config
+        self.collection_name = collection_name
         self.ocr_module = OCRFactory.get_ocr(config)
         
         # Initialize Database Client (Remote Chroma)
         self.db_client = chromadb.HttpClient(host="localhost", port=8000)
         
         # Initialize Modules
-        self.retrieval_module = RetrievalModule(config, self.db_client)
+        self.retrieval_module = RetrievalModule(config, self.db_client, collection_name=self.collection_name)
         self.reranker_module = RerankerModule(config)
         self.evaluation_module = EvaluationModule(config)
         
@@ -46,16 +47,20 @@ class RAGPipeline:
         chunker = IndexingFactory.get_chunker(self.config)
         chunks = chunker.run(raw_text)
         
+        self.ingest_precalculated_chunks(chunks, source_path=file_path)
+
+    def ingest_precalculated_chunks(self, chunks: List[Dict[str, Any]], source_path: str = "unknown"):
+        """Stores pre-calculated chunks in Chroma."""
         # 3. Storage
-        collection = self.db_client.get_or_create_collection(name="land_rag_collection")
+        collection = self.db_client.get_or_create_collection(name=self.collection_name)
         
-        ids = [f"{os.path.basename(file_path)}_{i}" for i in range(len(chunks))]
+        ids = [f"{os.path.basename(source_path)}_{i}_{hash(c['content'])}" for i, c in enumerate(chunks)]
         documents = [c["content"] for c in chunks]
         embeddings = [c["embedding"] for c in chunks]
         metadatas = []
         for c in chunks:
             meta = c.get("metadata", {}).copy()
-            meta["source"] = file_path
+            meta["source"] = source_path
             meta["page"] = 0 # Placeholder
             metadatas.append(meta)
         
@@ -65,7 +70,7 @@ class RAGPipeline:
             embeddings=embeddings,
             metadatas=metadatas
         )
-        logger.info(f"Stored {len(chunks)} chunks in ChromaDB.")
+        logger.info(f"Stored {len(chunks)} chunks in ChromaDB collection '{self.collection_name}'.")
 
     def run_pipeline(self, query: str) -> Dict[str, Any]:
         """
