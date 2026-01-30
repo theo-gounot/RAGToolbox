@@ -8,11 +8,11 @@ try:
 except ImportError:
     chromadb = None
 
-from src.land_rag.config import RAGConfig, RAGOutput, Result, SourceDocument, Metadata, OLLAMA_BASE_URL, LLM_MODEL, EvaluationResult
-from src.land_rag.ocr import OCRFactory
-from src.land_rag.indexing import IndexingFactory
-from src.land_rag.retrieval import RetrievalModule
-from src.land_rag.postprocessing import RerankerModule, EvaluationModule
+from land_rag.config import RAGConfig, RAGOutput, Result, SourceDocument, Metadata, OLLAMA_BASE_URL, LLM_MODEL, EvaluationResult
+from land_rag.ocr import OCRFactory
+from land_rag.indexing import IndexingFactory
+from land_rag.retrieval import RetrievalModule
+from land_rag.postprocessing import RerankerModule, EvaluationModule
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)

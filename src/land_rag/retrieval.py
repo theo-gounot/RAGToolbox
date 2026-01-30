@@ -11,9 +11,9 @@ except ImportError:
     chromadb = None
     Collection = None
 
-from src.land_rag.config import RAGConfig, OLLAMA_BASE_URL, LLM_MODEL
-from src.land_rag.utils.rrf import reciprocal_rank_fusion
-from src.land_rag.base import AbstractBaseModule
+from land_rag.config import RAGConfig, OLLAMA_BASE_URL, LLM_MODEL
+from land_rag.utils.rrf import reciprocal_rank_fusion
+from land_rag.base import AbstractBaseModule
 
 logger = logging.getLogger(__name__)
 

@@ -20,8 +20,8 @@ except ImportError:
     ocr_predictor = None
     DocumentFile = None
 
-from src.land_rag.base import AbstractBaseModule
-from src.land_rag.config import RAGConfig, OLLAMA_BASE_URL, VLM_MODEL
+from land_rag.base import AbstractBaseModule
+from land_rag.config import RAGConfig, VLM_MODEL, OLLAMA_BASE_URL
 
 class OCRBase(AbstractBaseModule):
     @abstractmethod

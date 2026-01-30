@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 from typing import Any, Dict
-from src.land_rag.config import RAGConfig
+from land_rag.config import RAGConfig
 
 class AbstractBaseModule(ABC):
     """
