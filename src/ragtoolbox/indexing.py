@@ -19,8 +19,8 @@ except ImportError:
 import requests
 import numpy as np
 from typing import List, Dict, Any, Tuple
-from land_rag.base import AbstractBaseModule
-from land_rag.config import RAGConfig, OLLAMA_BASE_URL, LLM_MODEL
+from ragtoolbox.base import AbstractBaseModule
+from ragtoolbox.config import RAGConfig, OLLAMA_BASE_URL, LLM_MODEL
 
 class LateChunking(AbstractBaseModule):
     def __init__(self, config: RAGConfig):

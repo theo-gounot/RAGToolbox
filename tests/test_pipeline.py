@@ -1,16 +1,16 @@
 import pytest
 from unittest.mock import MagicMock, patch
-from src.land_rag.main import RAGPipeline
+from ragtoolbox.main import RAGPipeline
 
-@patch("src.land_rag.main.OCRFactory")
-@patch("src.land_rag.main.IndexingFactory")
-@patch("src.land_rag.main.RetrievalModule")
-@patch("src.land_rag.main.RerankerModule")
-@patch("src.land_rag.main.EvaluationModule")
-@patch("src.land_rag.main.requests.post")
+@patch("ragtoolbox.main.OCRFactory")
+@patch("ragtoolbox.main.IndexingFactory")
+@patch("ragtoolbox.main.RetrievalModule")
+@patch("ragtoolbox.main.RerankerModule")
+@patch("ragtoolbox.main.EvaluationModule")
+@patch("ragtoolbox.main.requests.post")
 def test_pipeline_run(mock_gen, mock_eval, mock_rerank, mock_retrieval, mock_idx, mock_ocr, basic_config):
     # Mock chromadb in main to allow HttpClient mock
-    with patch("src.land_rag.main.chromadb") as mock_chroma_main:
+    with patch("ragtoolbox.main.chromadb") as mock_chroma_main:
         mock_chroma_main.HttpClient.return_value = MagicMock()
         
         pipeline = RAGPipeline(basic_config)

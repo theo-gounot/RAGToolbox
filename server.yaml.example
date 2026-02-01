@@ -1,0 +1,51 @@
+# RAGToolbox Server Configuration
+# Copy this file to server.yaml and customize as needed
+
+# Server settings
+host: "0.0.0.0"
+port: 8080
+
+# ChromaDB connection
+chromadb:
+  host: "localhost"
+  port: 8000
+
+# Ollama settings
+ollama:
+  base_url: "http://localhost:11434"
+  llm_model: "llama3.1:8b"
+  vlm_model: "llava:7b"
+
+# Default RAG configuration (can be overridden per request)
+defaults:
+  # OCR method for PDF extraction
+  # Options: low (fast text extraction), mid (DocTR), high (Nougat), VLM (Vision model)
+  ocr_method: "low"
+
+  # Chunking configuration
+  chunking:
+    # Method for splitting text into chunks
+    # Options: recursive, semantic, late, propositional, contextual
+    method: "recursive"
+    params:
+      chunk_size: 1000
+      overlap: 200
+
+  # Retrieval configuration
+  retrieval:
+    # Retrieval methods to use
+    # Options: standard, sentence_window, multi_query, hyde
+    methods:
+      - "standard"
+    # Enable hybrid search (vector + BM25 with RRF fusion)
+    hybrid_search: false
+    # Enable reranking with FlashRank
+    reranker: true
+
+  # Evaluation configuration
+  eval:
+    # Metrics to compute during evaluation
+    # Options: faithfulness, relevancy, context_precision
+    metrics:
+      - "faithfulness"
+      - "relevancy"

@@ -1,6 +1,6 @@
 import pytest
 from unittest.mock import MagicMock
-from src.land_rag.config import RAGConfig, ChunkingConfig, ChunkingParams, RetrievalConfig, EvalConfig
+from ragtoolbox.config import RAGConfig, ChunkingConfig, ChunkingParams, RetrievalConfig, EvalConfig
 
 @pytest.fixture
 def basic_config():

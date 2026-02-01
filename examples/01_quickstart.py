@@ -3,8 +3,8 @@ Use Case: Simple, Fast RAG for Text-based PDFs.
 Best for: Standard reports, books, and text-heavy documents.
 """
 import os
-from src.land_rag.config import RAGConfig, ChunkingConfig, ChunkingParams, RetrievalConfig, EvalConfig
-from src.land_rag.main import RAGPipeline
+from ragtoolbox.config import RAGConfig, ChunkingConfig, ChunkingParams, RetrievalConfig, EvalConfig
+from ragtoolbox.main import RAGPipeline
 
 def main():
     # 1. Configuration: Optimized for speed and low CPU usage

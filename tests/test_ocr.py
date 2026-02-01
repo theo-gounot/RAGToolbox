@@ -1,7 +1,7 @@
 import pytest
 from unittest.mock import MagicMock, patch, mock_open
-from src.land_rag.ocr import OCRFactory, LowOCR, VLMOCR, MidOCR, HighOCR
-from src.land_rag.config import RAGConfig
+from ragtoolbox.ocr import OCRFactory, LowOCR, VLMOCR, MidOCR, HighOCR
+from ragtoolbox.config import RAGConfig
 
 def test_ocr_factory_get_low(basic_config):
     basic_config.ocr_method = "low"
@@ -13,7 +13,7 @@ def test_ocr_factory_get_vlm(basic_config):
     ocr = OCRFactory.get_ocr(basic_config)
     assert isinstance(ocr, VLMOCR)
 
-@patch("src.land_rag.ocr.pdfium")
+@patch("ragtoolbox.ocr.pdfium")
 def test_low_ocr_run(mock_pdfium, basic_config):
     ocr = LowOCR(basic_config)
     mock_doc = MagicMock()
@@ -29,7 +29,7 @@ def test_low_ocr_run(mock_pdfium, basic_config):
     result = ocr.run("dummy.pdf")
     assert result == "Extracted Text"
 
-@patch("src.land_rag.ocr.pdfium")
+@patch("ragtoolbox.ocr.pdfium")
 @patch("requests.post")
 def test_vlm_ocr_run(mock_post, mock_pdfium, basic_config):
     ocr = VLMOCR(basic_config)
@@ -53,7 +53,7 @@ def test_vlm_ocr_run(mock_post, mock_pdfium, basic_config):
     result = ocr.run("dummy.pdf")
     assert result == "Markdown Content"
 
-@patch("src.land_rag.ocr.subprocess.run")
+@patch("ragtoolbox.ocr.subprocess.run")
 def test_high_ocr_run(mock_run, basic_config):
     ocr = HighOCR(basic_config)
     
@@ -62,7 +62,7 @@ def test_high_ocr_run(mock_run, basic_config):
     
     # We need to mock Path.read_text logic or ensure temp file exists
     # Easier to mock Path specifically in the module
-    with patch("src.land_rag.ocr.Path") as MockPath:
+    with patch("ragtoolbox.ocr.Path") as MockPath:
         mock_path_inst = MagicMock()
         MockPath.return_value = mock_path_inst # For input path
         
@@ -88,8 +88,8 @@ def test_high_ocr_run(mock_run, basic_config):
     # We will assume the file reading part works if subprocess is called right.
     # To test fully, we'd mock pathlib completely.
 
-@patch("src.land_rag.ocr.ocr_predictor")
-@patch("src.land_rag.ocr.DocumentFile")
+@patch("ragtoolbox.ocr.ocr_predictor")
+@patch("ragtoolbox.ocr.DocumentFile")
 def test_mid_ocr_run(mock_doc_file, mock_predictor, basic_config):
     # If doctr is not installed, this test might be skipped or fail import in module
     # We patched the class, but we need to ensure module doesn't error on import

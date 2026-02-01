@@ -1,17 +1,17 @@
 import pytest
 from unittest.mock import MagicMock, patch
-from src.land_rag.indexing import IndexingFactory, RecursiveChunking, LateChunking
-from src.land_rag.config import RAGConfig
+from ragtoolbox.indexing import IndexingFactory, RecursiveChunking, LateChunking
+from ragtoolbox.config import RAGConfig
 
 def test_indexing_factory(basic_config):
     basic_config.chunking.method = "recursive"
-    with patch("src.land_rag.indexing.RecursiveCharacterTextSplitter", MagicMock()):
+    with patch("ragtoolbox.indexing.RecursiveCharacterTextSplitter", MagicMock()):
         chunker = IndexingFactory.get_chunker(basic_config)
         assert isinstance(chunker, RecursiveChunking)
 
 def test_recursive_chunking(basic_config):
-    with patch("src.land_rag.indexing.RecursiveCharacterTextSplitter") as MockSplitter, \
-         patch("src.land_rag.indexing.TextEmbedding") as MockEmbed:
+    with patch("ragtoolbox.indexing.RecursiveCharacterTextSplitter") as MockSplitter, \
+         patch("ragtoolbox.indexing.TextEmbedding") as MockEmbed:
         
         # Mock Splitter
         mock_splitter_inst = MockSplitter.return_value
@@ -26,12 +26,12 @@ def test_recursive_chunking(basic_config):
         assert len(chunks) == 1
         assert chunks[0]["content"] == "c1"
 
-@patch("src.land_rag.indexing.AutoTokenizer")
-@patch("src.land_rag.indexing.AutoModel")
-@patch("src.land_rag.indexing.torch")
+@patch("ragtoolbox.indexing.AutoTokenizer")
+@patch("ragtoolbox.indexing.AutoModel")
+@patch("ragtoolbox.indexing.torch")
 def test_late_chunking_run(mock_torch, mock_model_cls, mock_tokenizer_cls, basic_config):
     # Ensure LateChunking doesn't fail on init due to None check
-    with patch("src.land_rag.indexing.AutoTokenizer", mock_tokenizer_cls):
+    with patch("ragtoolbox.indexing.AutoTokenizer", mock_tokenizer_cls):
         chunker = LateChunking(basic_config)
     
     mock_tokenizer = mock_tokenizer_cls.from_pretrained.return_value

@@ -3,8 +3,8 @@ Use Case: Granular Fact Extraction for Knowledge Bases.
 Best for: Legal documents, policy manuals, and compliance checking.
 Features: Propositional Chunking (LLM-based decomposition).
 """
-from src.land_rag.config import RAGConfig, ChunkingConfig, ChunkingParams, RetrievalConfig, EvalConfig
-from src.land_rag.main import RAGPipeline
+from ragtoolbox.config import RAGConfig, ChunkingConfig, ChunkingParams, RetrievalConfig, EvalConfig
+from ragtoolbox.main import RAGPipeline
 
 config = RAGConfig(
     ocr_method="mid", # Uses DocTR for structured layout detection

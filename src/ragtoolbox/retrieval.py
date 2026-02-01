@@ -11,14 +11,14 @@ except ImportError:
     chromadb = None
     Collection = None
 
-from land_rag.config import RAGConfig, OLLAMA_BASE_URL, LLM_MODEL
-from land_rag.utils.rrf import reciprocal_rank_fusion
-from land_rag.base import AbstractBaseModule
+from ragtoolbox.config import RAGConfig, OLLAMA_BASE_URL, LLM_MODEL
+from ragtoolbox.utils.rrf import reciprocal_rank_fusion
+from ragtoolbox.base import AbstractBaseModule
 
 logger = logging.getLogger(__name__)
 
 class RetrievalModule(AbstractBaseModule):
-    def __init__(self, config: RAGConfig, db_client: Any, collection_name: str = "land_rag_collection"):
+    def __init__(self, config: RAGConfig, db_client: Any, collection_name: str = "ragtoolbox_collection"):
         super().__init__(config)
         self.db_client = db_client
         self.collection_name = collection_name

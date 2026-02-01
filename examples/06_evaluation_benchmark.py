@@ -3,8 +3,8 @@ Use Case: Evaluating RAG Performance (Benchmarking).
 Best for: Developers trying to find the best configuration for a specific dataset.
 Features: Ragas Integration + RAG Triad Metrics.
 """
-from src.land_rag.config import RAGConfig, ChunkingConfig, ChunkingParams, RetrievalConfig, EvalConfig
-from src.land_rag.main import RAGPipeline
+from ragtoolbox.config import RAGConfig, ChunkingConfig, ChunkingParams, RetrievalConfig, EvalConfig
+from ragtoolbox.main import RAGPipeline
 
 def run_benchmark(ocr_type, chunk_type):
     config = RAGConfig(

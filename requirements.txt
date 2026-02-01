@@ -1,0 +1,31 @@
+# Core RAG dependencies
+chromadb==0.4.22
+fastembed==0.2.7
+flashrank==0.2.5
+ragas==0.1.10
+nougat-ocr==0.1.17
+python-doctr==0.7.1
+python-dotenv==1.0.1
+rank_bm25==0.2.2
+langchain_text_splitters==0.0.1
+langgraph==0.0.35
+pydantic>=2.0.0
+transformers==4.40.0
+torch==2.2.0
+
+# Server dependencies
+fastapi>=0.100.0
+uvicorn[standard]>=0.22.0
+pyyaml>=6.0
+
+# Client dependencies
+httpx>=0.24.0
+
+# CLI dependencies
+typer>=0.9.0
+
+# Testing dependencies (dev)
+pytest>=8.0.0
+pytest-mock>=3.12.0
+pytest-asyncio>=0.23.0
+pytest-cov>=4.1.0

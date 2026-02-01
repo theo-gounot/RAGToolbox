@@ -3,8 +3,8 @@ Use Case: Visually Complex or Scanned Documents.
 Best for: Invoices, brochures, infographics, and legacy scanned PDFs.
 Features: VLM OCR (Vision Model) + Contextual Chunking.
 """
-from src.land_rag.config import RAGConfig, ChunkingConfig, ChunkingParams, RetrievalConfig, EvalConfig
-from src.land_rag.main import RAGPipeline
+from ragtoolbox.config import RAGConfig, ChunkingConfig, ChunkingParams, RetrievalConfig, EvalConfig
+from ragtoolbox.main import RAGPipeline
 
 config = RAGConfig(
     ocr_method="VLM",  # PDF -> Images -> Remote VLM (Vision-Language Model)

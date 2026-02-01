@@ -3,8 +3,8 @@ Use Case: Needle-in-a-haystack or Vague Queries.
 Best for: Large knowledge bases where queries might not match document keywords.
 Features: HyDE (Hypothetical Answer) + Multi-Query + Hybrid Search.
 """
-from src.land_rag.config import RAGConfig, ChunkingConfig, ChunkingParams, RetrievalConfig, EvalConfig
-from src.land_rag.main import RAGPipeline
+from ragtoolbox.config import RAGConfig, ChunkingConfig, ChunkingParams, RetrievalConfig, EvalConfig
+from ragtoolbox.main import RAGPipeline
 
 config = RAGConfig(
     ocr_method="low",

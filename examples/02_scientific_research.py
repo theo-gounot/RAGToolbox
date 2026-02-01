@@ -4,8 +4,8 @@ Best for: Academic papers, math-heavy PDFs, and technical documentation.
 Features: Nougat OCR + Late Chunking (Contextual Embeddings).
 """
 import os
-from src.land_rag.config import RAGConfig, ChunkingConfig, ChunkingParams, RetrievalConfig, EvalConfig
-from src.land_rag.main import RAGPipeline
+from ragtoolbox.config import RAGConfig, ChunkingConfig, ChunkingParams, RetrievalConfig, EvalConfig
+from ragtoolbox.main import RAGPipeline
 
 def main():
     # 1. Configuration: High precision

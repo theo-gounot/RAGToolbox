@@ -8,11 +8,11 @@ try:
 except ImportError:
     chromadb = None
 
-from land_rag.config import RAGConfig, RAGOutput, Result, SourceDocument, Metadata, OLLAMA_BASE_URL, LLM_MODEL, EvaluationResult
-from land_rag.ocr import OCRFactory
-from land_rag.indexing import IndexingFactory
-from land_rag.retrieval import RetrievalModule
-from land_rag.postprocessing import RerankerModule, EvaluationModule
+from ragtoolbox.config import RAGConfig, RAGOutput, Result, SourceDocument, Metadata, OLLAMA_BASE_URL, LLM_MODEL, EvaluationResult
+from ragtoolbox.ocr import OCRFactory
+from ragtoolbox.indexing import IndexingFactory
+from ragtoolbox.retrieval import RetrievalModule
+from ragtoolbox.postprocessing import RerankerModule, EvaluationModule
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -23,7 +23,7 @@ class RAGPipeline:
     Orchestrates OCR, Indexing, Retrieval, and Generation.
     """
     
-    def __init__(self, config: RAGConfig, collection_name: str = "land_rag_collection"):
+    def __init__(self, config: RAGConfig, collection_name: str = "ragtoolbox_collection"):
         self.config = config
         self.collection_name = collection_name
         self.ocr_module = OCRFactory.get_ocr(config)

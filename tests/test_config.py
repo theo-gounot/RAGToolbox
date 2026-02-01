@@ -1,4 +1,4 @@
-from src.land_rag.config import RAGConfig, RAGOutput
+from ragtoolbox.config import RAGConfig, RAGOutput
 import pytest
 from pydantic import ValidationError
 
