@@ -9,6 +9,7 @@ from ragtoolbox.server.config import ServerConfig
 from ragtoolbox.server.dependencies import (
     init_chroma_client,
     set_server_config,
+    get_server_config,
 )
 from ragtoolbox.server.jobs import JobManager
 
@@ -28,7 +29,10 @@ def get_job_manager() -> JobManager:
 def create_app(config: Optional[ServerConfig] = None) -> FastAPI:
     """Create and configure the FastAPI application."""
     if config is None:
-        config = ServerConfig.from_env()
+        try:
+            config = get_server_config()
+        except RuntimeError:
+            config = ServerConfig.from_env()
 
     # Set global config
     set_server_config(config)
